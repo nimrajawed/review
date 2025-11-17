@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <title>Inspirational Women Slider</title>
+
+    <style>
+        /* ======================================================= */
+        /* --- SECTION STYLING (NEW OUTER BACKGROUND) --- */
+        /* ======================================================= */
+        #inspirational-quotes {
+            padding: 60px 20px; 
+            text-align: center;
+            
+            /* NEW OUTER BACKGROUND: Subtle Vertical Stripes Pattern */
+            background-color: #f7f7f7; 
+            background-image: linear-gradient(
+                90deg, 
+                #f7f7f7 50%, 
+                #fcfcfc 50%
+            );
+            background-size: 15px 100%; /* Controls stripe width */
+        }
+
+        /* --- HEADING STYLE --- */
+        #inspirational-quotes h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-family: 'Roboto', 'Arial', sans-serif; 
+            font-size: 2.8em; 
+            font-weight: 900; 
+            letter-spacing: 0.5px; 
+            text-transform: uppercase; 
+        }
+
+        /* ======================================================= */
+        /* --- SLIDER CONTAINER SETUP (DARKER ANIMATED BG) --- */
+        /* ======================================================= */
+        .slider-container {
+            max-width: 800px; 
+            margin: 0 auto;
+            overflow: hidden; 
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); 
+            
+            /* Darker Warm Animation Colors */
+            background: linear-gradient(135deg, #ffc8c8, #fff0c8, #c8e0ff); /* Deeper Pink, Yellow, Blue */
+            background-size: 400% 400%; 
+            animation: gradientShift 20s ease infinite; 
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 300px; /* Fixed height for desktop view */
+        }
+
+        /* ======================================================= */
+        /* --- INDIVIDUAL SLIDE STYLING (DESKTOP) --- */
+        /* ======================================================= */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex; /* Image/quote side-by-side */
+            align-items: center;
+            justify-content: space-between;
+            transition: opacity 0.8s ease-in-out; 
+            opacity: 0; 
+        }
+
+        .slide.active {
+            opacity: 1; 
+            z-index: 1;
+        }
+
+        /* --- Image Styling (Left Side) --- */
+        .celebrity-image {
+            width: 35%; 
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .celebrity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+        }
+
+        /* --- Quote Content Styling (Right Side) --- */
+        .quote-content {
+            width: 65%; 
+            padding: 0 20px;
+            text-align: left;
+        }
+
+        .quote-content blockquote {
+            font-size: 1.25em;
+            font-style: italic;
+            color: #555;
+            margin: 0 0 10px 0;
+            border-left: 4px solid #f90; 
+            padding-left: 15px;
+        }
+
+        .celebrity-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1em;
+        }
+
+        /* ======================================================= */
+        /* --- MOBILE RESPONSIVENESS (Max Width 600px) --- */
+        /* ======================================================= */
+        @media (max-width: 600px) {
+            
+            .slider {
+                height: auto; 
+                min-height: 450px; 
+            }
+
+            .slide {
+                flex-direction: column; 
+                justify-content: flex-start;
+                padding: 20px 0;
+            }
+
+            /* --- Image Styling (Mobile) --- */
+            .celebrity-image {
+                width: 120px; 
+                height: 120px;
+                border-radius: 50%; 
+                margin: 0 auto 15px; 
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            
+            .celebrity-image img {
+                border-radius: 50%; 
+            }
+
+            /* --- Quote Content Styling (Mobile) --- */
+            .quote-content {
+                width: 100%; 
+                padding: 0 30px; 
+                text-align: center; 
+            }
+
+            .quote-content blockquote {
+                font-size: 1.1em;
+                border-left: none; 
+                padding-left: 0;
+                border-top: 2px solid #f90; 
+                padding-top: 15px;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="inspirational-quotes">
+        <h2>Voices of Inspiration</h2>
+        <div class="slider-container">
+            <div class="slider">
+                
+                <div class="slide">
+                    <div class="celebrity-image">
+                        <img src="./asset/OIP (2).webp" alt="Oprah Winfrey">
+                    </div>
+                    <div class="quote-content">
+                        <blockquote>
+                            "The greatest discovery of all time is that a person can change his future by merely changing his attitude."
+                        </blockquote>
+                        <p class="celebrity-name">- Oprah Winfrey</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="celebrity-image">
+                        <img src="./asset/emma-watson-gettyimages-1406845793.webp" alt="Emma Watson">
+                    </div>
+                    <div class="quote-content">
+                        <blockquote>
+                            "It is time that we all see gender as a spectrum instead of two opposing sets of ideals."
+                        </blockquote>
+                        <p class="celebrity-name">- Emma Watson</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="celebrity-image">
+                        <img src="./asset/OIP.webp" alt="Michelle Obama">
+                    </div>
+                    <div class="quote-content">
+                        <blockquote>
+                            "There is no limit to what we, as women, can accomplish."
+                        </blockquote>
+                        <p class="celebrity-name">- Michelle Obama</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="celebrity-image">
+                        <img src="./asset/OIP (1).webp" alt="Malala Yousafzai">
+                    </div>
+                    <div class="quote-content">
+                        <blockquote>
+                            "We realize the importance of our voices only when we are silenced."
+                        </blockquote>
+                        <p class="celebrity-name">- Malala Yousafzai</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="celebrity-image">
+                        <img src="./asset/1200x675_cmsv2_203c3070-3948-5a3d-a8b8-1ce1b2cd9382-8841306.webp" alt="Beyoncé">
+                    </div>
+                    <div class="quote-content">
+                        <blockquote>
+                            "We all have a fire. I use that fire to push me, to make me who I am."
+                        </blockquote>
+                        <p class="celebrity-name">- Beyoncé</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // JavaScript for the automatic slider rotation
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            const slideInterval = 5000; // 5 seconds transition
+
+            function nextSlide() {
+                // Remove 'active' class from the current slide
+                slides[currentSlide].classList.remove('active');
+
+                // Calculate the next slide index
+                currentSlide = (currentSlide + 1) % slides.length;
+
+                // Add 'active' class to the new current slide
+                slides[currentSlide].classList.add('active');
+            }
+
+            // Initialize: Set the first slide as active
+            if (slides.length > 0) {
+                slides[currentSlide].classList.add('active');
+            }
+
+            // Set up the automatic slider rotation
+            setInterval(nextSlide, slideInterval);
+        });
+    </script>
+
+</body>
+</html>
